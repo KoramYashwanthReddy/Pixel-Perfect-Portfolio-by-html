@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 - Page Not Found</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .not-found-container {
+      display: flex;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      background-color: hsl(var(--muted));
+      text-align: center;
+      font-family: var(--font-sans);
+    }
+    .not-found-title {
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: hsl(var(--foreground));
+      margin-bottom: 1rem;
+    }
+    .not-found-text {
+      font-size: 1.25rem;
+      color: hsl(var(--muted-foreground));
+      margin-bottom: 1.5rem;
+    }
+    .not-found-link {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: hsl(var(--primary));
+      text-decoration: underline;
+      transition: opacity 0.2s ease;
+    }
+    .not-found-link:hover {
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body class="noise-overlay">
+  <div class="not-found-container">
+    <div>
+      <h1 class="not-found-title">404</h1>
+      <p class="not-found-text">Oops! Page not found</p>
+      <a href="index.html" class="not-found-link">Return to Home</a>
+    </div>
+  </div>
+</body>
+</html>

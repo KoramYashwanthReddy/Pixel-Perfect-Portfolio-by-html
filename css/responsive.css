@@ -1,0 +1,47 @@
+/* Responsive Breakpoints & Overrides */
+
+/* Large Desktop Adjustments */
+@media (min-width: 1440px) {
+  :root {
+    --spacing-section: 8rem;
+  }
+}
+
+
+/* Tablet screen adjustments */
+@media (max-width: 768px) {
+  :root {
+    --spacing-section: 4.5rem;
+  }
+  
+  /* Timeline item overrides for mobile view stack */
+  .timeline-event {
+    flex-direction: row !important;
+  }
+}
+
+/* Mobile Screen Adjustments */
+@media (max-width: 480px) {
+  :root {
+    --spacing-section: 3.5rem;
+  }
+  
+  .opportunity-badge {
+    margin-bottom: 1.5rem;
+    padding: 0.35rem 0.75rem;
+  }
+  
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .skills-tab-btn {
+    width: 100%;
+    text-align: center;
+  }
+  
+  .stats__grid {
+    grid-template-columns: 1fr;
+  }
+}

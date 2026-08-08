@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>Alex | Full Stack Engineer & System Architect</title>
+  <meta name="description" content="Portfolio of Alex - Full Stack Engineer with 5+ years of experience building high-performance backend systems, distributed architectures, and AI applications." />
+  <meta name="author" content="Alex" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Alex | Full Stack Engineer & System Architect" />
+  <meta property="og:description" content="5+ years building scalable systems, distributed payment grids, and AI pipelines." />
+  <meta property="og:image" content="assets/images/placeholder.svg" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Alex | Full Stack Engineer & System Architect" />
+  <meta name="twitter:description" content="5+ years building scalable systems, distributed payment grids, and AI pipelines." />
+  <meta name="twitter:image" content="assets/images/placeholder.svg" />
+
+  <!-- Icons & Manifest -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="manifest" href="manifest.webmanifest" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="noise-overlay">
+
+  <!-- Custom Cursor Follower -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <!-- Command Palette Modal -->
+  <div class="cmd-palette-backdrop">
+    <div class="cmd-palette-window">
+      <div class="cmd-palette-search-bar">
+        <!-- Search icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        <input type="text" class="cmd-palette-input" placeholder="Search commands..." />
+        <span class="cmd-palette-kbd">ESC</span>
+      </div>
+      <div class="cmd-palette-list" id="cmd-items-list">
+        <!-- Javascript renders categories and options dynamically -->
+      </div>
+      <div class="cmd-palette-footer">
+        <span><kbd>↑↓</kbd> navigate</span>
+        <span><kbd>↵</kbd> select</span>
+        <span><kbd>⌘K</kbd> close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Simulated Terminal Window -->
+  <button class="terminal-badge-btn" aria-label="Open Terminal">
+    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+    Press T
+  </button>
+  
+  <div class="terminal-window">
+    <div class="terminal-titlebar">
+      <div class="terminal-controls">
+        <button class="terminal-dot-btn terminal-dot-btn--close" aria-label="Close Terminal"></button>
+        <div class="terminal-dot-btn terminal-dot-btn--min"></div>
+        <div class="terminal-dot-btn terminal-dot-btn--max"></div>
+      </div>
+      <span class="terminal-title">terminal — alex</span>
+    </div>
+    <div class="terminal-logs">
+      <div class="terminal-line--info">Welcome to Alex's terminal. Type 'help' to get started.</div>
+    </div>
+    <div class="terminal-input-bar">
+      <span class="terminal-prompt-symbol">$</span>
+      <input type="text" class="terminal-input" placeholder="type a command..." autocomplete="off" spellcheck="false" />
+      <span class="terminal-input-cursor"></span>
+    </div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="header-nav">
+    <div class="container-6xl nav-container">
+      <a href="#hero" class="logo">
+        Alex<span>.</span>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="nav-links">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#timeline" class="nav-link">Experience</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Controls -->
+      <div class="nav-controls">
+        <!-- Cmd+K Shortcut badge -->
+        <button class="cmd-badge" aria-label="Toggle Command Palette">
+          <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3z"></path></svg>
+          <kbd>K</kbd>
+        </button>
+
+        <!-- Dark mode switch -->
+        <button class="theme-toggle" aria-label="Toggle theme">
+          <div class="theme-toggle-knob">
+            <!-- Moon svg is inside knob initially in dark theme -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="theme-icon"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+          </div>
+        </button>
+
+        <!-- Mobile Hamburg Button -->
+        <button class="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Overlay -->
+  <div class="mobile-drawer">
+    <a href="#about" class="mobile-drawer-link">About</a>
+    <a href="#projects" class="mobile-drawer-link">Projects</a>
+    <a href="#skills" class="mobile-drawer-link">Skills</a>
+    <a href="#timeline" class="mobile-drawer-link">Experience</a>
+    <a href="#contact" class="mobile-drawer-link">Contact</a>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero-wrapper">
+      <div class="animated-grid opacity-50"></div>
+      <div id="particles-container" style="position: absolute; inset: 0; pointer-events: none; overflow: hidden;"></div>
+      <div class="vignette-overlay"></div>
+
+      <div class="hero-content">
+        <div class="opportunity-badge">
+          <span class="opportunity-dot"></span>
+          Available for opportunities
+        </div>
+
+        <h1 class="hero-title">
+          Hi, I'm <span class="gradient-text">Alex</span>
+        </h1>
+
+        <!-- Scramble text component -->
+        <div class="role-scramble-wrapper">
+          <span class="scramble-text"></span>
+          <span class="cursor-blink"></span>
+        </div>
+
+        <p class="hero-bio">
+          Building scalable systems and intelligent applications. Passionate about clean architecture, performance, and developer experience.
+        </p>
+
+        <div class="cta-group">
+          <button class="btn btn--primary" onclick="document.querySelector('#projects').scrollIntoView({ behavior: 'smooth' })">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"></path></svg>
+            View Projects
+          </button>
+          <button class="btn btn--secondary" onclick="alert('Downloading resume...')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Download Resume
+          </button>
+        </div>
+
+        <div class="scroll-indicator">
+          <span>Scroll to explore</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- TechMarquee Section -->
+    <section class="py-section overflow-hidden reveal-up">
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <span class="opportunity-badge" style="margin-bottom: 0;">Tech Stack</span>
+      </div>
+      
+      <div class="relative">
+        <div class="marquee-fade-left"></div>
+        <div class="marquee-fade-right"></div>
+        
+        <!-- Marquee Row 1 -->
+        <div class="marquee-row">
+          <div class="marquee-track" style="animation-duration: 30s;">
+            <!-- First set -->
+            <div class="marquee-item"><span></span>Java</div>
+            <div class="marquee-item"><span></span>Spring Boot</div>
+            <div class="marquee-item"><span></span>Python</div>
+            <div class="marquee-item"><span></span>FastAPI</div>
+            <div class="marquee-item"><span></span>MySQL</div>
+            <div class="marquee-item"><span></span>PostgreSQL</div>
+            <div class="marquee-item"><span></span>Redis</div>
+            <div class="marquee-item"><span></span>Kafka</div>
+            <div class="marquee-item"><span></span>Docker</div>
+            <div class="marquee-item"><span></span>Kubernetes</div>
+            <!-- Duplicated set -->
+            <div class="marquee-item"><span></span>Java</div>
+            <div class="marquee-item"><span></span>Spring Boot</div>
+            <div class="marquee-item"><span></span>Python</div>
+            <div class="marquee-item"><span></span>FastAPI</div>
+            <div class="marquee-item"><span></span>MySQL</div>
+            <div class="marquee-item"><span></span>PostgreSQL</div>
+            <div class="marquee-item"><span></span>Redis</div>
+            <div class="marquee-item"><span></span>Kafka</div>
+            <div class="marquee-item"><span></span>Docker</div>
+            <div class="marquee-item"><span></span>Kubernetes</div>
+          </div>
+        </div>
+
+        <!-- Marquee Row 2 -->
+        <div class="marquee-row">
+          <div class="marquee-track-reverse" style="animation-duration: 25s;">
+            <!-- First set -->
+            <div class="marquee-item"><span></span>AI Systems</div>
+            <div class="marquee-item"><span></span>System Design</div>
+            <div class="marquee-item"><span></span>Backend Architecture</div>
+            <div class="marquee-item"><span></span>REST APIs</div>
+            <div class="marquee-item"><span></span>GraphQL</div>
+            <div class="marquee-item"><span></span>AWS</div>
+            <div class="marquee-item"><span></span>GCP</div>
+            <div class="marquee-item"><span></span>CI/CD</div>
+            <div class="marquee-item"><span></span>TypeScript</div>
+            <div class="marquee-item"><span></span>React</div>
+            <!-- Duplicated set -->
+            <div class="marquee-item"><span></span>AI Systems</div>
+            <div class="marquee-item"><span></span>System Design</div>
+            <div class="marquee-item"><span></span>Backend Architecture</div>
+            <div class="marquee-item"><span></span>REST APIs</div>
+            <div class="marquee-item"><span></span>GraphQL</div>
+            <div class="marquee-item"><span></span>AWS</div>
+            <div class="marquee-item"><span></span>GCP</div>
+            <div class="marquee-item"><span></span>CI/CD</div>
+            <div class="marquee-item"><span></span>TypeScript</div>
+            <div class="marquee-item"><span></span>React</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-section container-6xl reveal-up">
+      <div class="section-label">
+        <span>01</span>
+        <div class="section-label-line"></div>
+        <span>About</span>
+      </div>
+
+      <div class="about__grid">
+        <!-- Left photo card -->
+        <div class="photo-accent-card">
+          <div class="animated-grid opacity-30" style="z-index: 1;"></div>
+          <img src="assets/images/user.jpg" alt="Alex" class="photo-accent-img" />
+          <div class="bracket-tl" style="z-index: 2;"></div>
+          <div class="bracket-br" style="z-index: 2;"></div>
+        </div>
+
+        <!-- Right bio text -->
+        <div>
+          <h2 class="section-title" style="margin-bottom: 1.5rem;">
+            Crafting systems that <span class="gradient-text">scale</span>
+          </h2>
+          <div class="bio-paragraph">
+            <p class="bio-paragraph">I'm a Full Stack Engineer with 5+ years of experience building high-performance backend systems, distributed architectures, and AI-powered applications.</p>
+            <p class="bio-paragraph">My expertise spans from low-level system design to building developer tools and intelligent pipelines. I believe great software is invisible — it just works.</p>
+            <p class="bio-paragraph">Currently focused on backend systems, microservices architecture, and integrating AI into production workflows.</p>
+          </div>
+
+          <div class="tags-group">
+            <span class="tag">Java</span>
+            <span class="tag">Python</span>
+            <span class="tag">Spring Boot</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">AWS</span>
+            <span class="tag">System Design</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats List Grid -->
+      <div class="stats__grid" style="margin-top: 5rem;">
+        <div class="stat-card tilt-card glow-on-hover">
+          <div class="stat-value">24+</div>
+          <div class="stat-label">Projects Built</div>
+        </div>
+        <div class="stat-card tilt-card glow-on-hover">
+          <div class="stat-value">30+</div>
+          <div class="stat-label">Technologies Used</div>
+        </div>
+        <div class="stat-card tilt-card glow-on-hover">
+          <div class="stat-value">1200+</div>
+          <div class="stat-label">GitHub Commits</div>
+        </div>
+        <div class="stat-card tilt-card glow-on-hover">
+          <div class="stat-value">5+</div>
+          <div class="stat-label">Years Coding</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-section container-6xl reveal-up">
+      <div class="section-label">
+        <span>02</span>
+        <div class="section-label-line"></div>
+        <span>Projects</span>
+      </div>
+
+      <h2 class="section-title">Things I've built</h2>
+      <p class="section-desc">Production-grade systems built for scale, reliability, and developer experience.</p>
+
+      <div class="projects__grid">
+        <!-- Project 1 -->
+        <div class="project-card tilt-card glow-on-hover" data-id="1">
+          <div class="project-card__image-area project-card__img--1">
+            <div class="project-card__bg-grid"></div>
+            <span class="project-card__logo-text">DI</span>
+            <div class="project-card__overlay"></div>
+          </div>
+          <div class="project-card__content">
+            <h3 class="project-card__title">DistributedMQ</h3>
+            <p class="project-card__desc">High-throughput message queue built with Java & Kafka supporting 1M+ messages/sec with exactly-once delivery semantics.</p>
+            <div class="project-card__tags">
+              <span class="project-card__tag">Java</span>
+              <span class="project-card__tag">Kafka</span>
+              <span class="project-card__tag">Spring Boot</span>
+              <span class="project-card__tag">Redis</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card tilt-card glow-on-hover" data-id="2">
+          <div class="project-card__image-area project-card__img--2">
+            <div class="project-card__bg-grid"></div>
+            <span class="project-card__logo-text">NE</span>
+            <div class="project-card__overlay"></div>
+          </div>
+          <div class="project-card__content">
+            <h3 class="project-card__title">NeuralSearch</h3>
+            <p class="project-card__desc">Semantic search engine powered by vector embeddings and FAISS, enabling natural language queries across millions of documents.</p>
+            <div class="project-card__tags">
+              <span class="project-card__tag">Python</span>
+              <span class="project-card__tag">FastAPI</span>
+              <span class="project-card__tag">FAISS</span>
+              <span class="project-card__tag">OpenAI</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card tilt-card glow-on-hover" data-id="3">
+          <div class="project-card__image-area project-card__img--3">
+            <div class="project-card__bg-grid"></div>
+            <span class="project-card__logo-text">CL</span>
+            <div class="project-card__overlay"></div>
+          </div>
+          <div class="project-card__content">
+            <h3 class="project-card__title">CloudOrchestrator</h3>
+            <p class="project-card__desc">Infrastructure-as-Code platform with visual pipeline builder, supporting multi-cloud deployments with drift detection.</p>
+            <div class="project-card__tags">
+              <span class="project-card__tag">Go</span>
+              <span class="project-card__tag">Terraform</span>
+              <span class="project-card__tag">AWS</span>
+              <span class="project-card__tag">GCP</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="project-card tilt-card glow-on-hover" data-id="4">
+          <div class="project-card__image-area project-card__img--4">
+            <div class="project-card__bg-grid"></div>
+            <span class="project-card__logo-text">AP</span>
+            <div class="project-card__overlay"></div>
+          </div>
+          <div class="project-card__content">
+            <h3 class="project-card__title">APIGateway Pro</h3>
+            <p class="project-card__desc">Production-grade API gateway with rate limiting, auth, circuit breakers, and observability built-in from day one.</p>
+            <div class="project-card__tags">
+              <span class="project-card__tag">Java</span>
+              <span class="project-card__tag">Spring Cloud</span>
+              <span class="project-card__tag">Redis</span>
+              <span class="project-card__tag">Prometheus</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 5 -->
+        <div class="project-card tilt-card glow-on-hover" data-id="5">
+          <div class="project-card__image-area project-card__img--5">
+            <div class="project-card__bg-grid"></div>
+            <span class="project-card__logo-text">ML</span>
+            <div class="project-card__overlay"></div>
+          </div>
+          <div class="project-card__content">
+            <h3 class="project-card__title">MLPipeline</h3>
+            <p class="project-card__desc">End-to-end ML pipeline orchestrator with feature store, model registry, and A/B testing framework.</p>
+            <div class="project-card__tags">
+              <span class="project-card__tag">Python</span>
+              <span class="project-card__tag">MLflow</span>
+              <span class="project-card__tag">Airflow</span>
+              <span class="project-card__tag">Docker</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 6 -->
+        <div class="project-card tilt-card glow-on-hover" data-id="6">
+          <div class="project-card__image-area project-card__img--6">
+            <div class="project-card__bg-grid"></div>
+            <span class="project-card__logo-text">QU</span>
+            <div class="project-card__overlay"></div>
+          </div>
+          <div class="project-card__content">
+            <h3 class="project-card__title">QueryOptimizer</h3>
+            <p class="project-card__desc">Intelligent SQL query optimizer that analyzes execution plans and suggests indexes, rewrites, and caching strategies.</p>
+            <div class="project-card__tags">
+              <span class="project-card__tag">Python</span>
+              <span class="project-card__tag">PostgreSQL</span>
+              <span class="project-card__tag">MySQL</span>
+              <span class="project-card__tag">FastAPI</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-section container-6xl reveal-up">
+      <div class="section-label">
+        <span>03</span>
+        <div class="section-label-line"></div>
+        <span>Skills</span>
+      </div>
+
+      <h2 class="section-title" style="margin-bottom: 2.5rem;">Technical expertise</h2>
+
+      <!-- Tab button lists -->
+      <div class="skills-tab-bar" id="skills-tab-container">
+        <button class="skills-tab-btn active">Backend</button>
+        <button class="skills-tab-btn">Frontend</button>
+        <button class="skills-tab-btn">Databases</button>
+        <button class="skills-tab-btn">DevOps / Cloud</button>
+        <button class="skills-tab-btn">AI / ML</button>
+      </div>
+
+      <!-- Skill details content container -->
+      <div class="skills-card" id="skills-details-card">
+        <h3 class="skills-card-title">Backend</h3>
+        <div class="skill-list">
+          <!-- Javascript loads skill bars dynamically based on active tab selection -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Timeline Section -->
+    <section id="timeline" class="py-section container-6xl reveal-up">
+      <div class="section-label">
+        <span>04</span>
+        <div class="section-label-line"></div>
+        <span>Experience</span>
+      </div>
+
+      <h2 class="section-title" style="margin-bottom: 4rem;">Journey so far</h2>
+
+      <div class="timeline-container">
+        <!-- Verticall timeline grid line -->
+        <div class="timeline-line"></div>
+
+        <div class="timeline-event-list">
+          <!-- Event 1 -->
+          <div class="timeline-event">
+            <div class="timeline-event-content">
+              <div class="timeline-card">
+                <div class="timeline-badge-group">
+                  <span class="timeline-year">2024</span>
+                  <span class="timeline-type-tag">experience</span>
+                </div>
+                <h3 class="timeline-card-title">Senior Backend Engineer</h3>
+                <div class="timeline-org">Tech Corp</div>
+                <p class="timeline-desc">Led architecture of distributed payment processing system handling $500M/year in transactions.</p>
+              </div>
+            </div>
+            <div class="timeline-dot"></div>
+          </div>
+
+          <!-- Event 2 -->
+          <div class="timeline-event">
+            <div class="timeline-event-content">
+              <div class="timeline-card">
+                <div class="timeline-badge-group">
+                  <span class="timeline-year">2023</span>
+                  <span class="timeline-type-tag">project</span>
+                </div>
+                <h3 class="timeline-card-title">MLPipeline — AI Orchestrator</h3>
+                <div class="timeline-org">Open Source</div>
+                <p class="timeline-desc">Built an end-to-end ML pipeline orchestrator with 400+ GitHub stars.</p>
+              </div>
+            </div>
+            <div class="timeline-dot"></div>
+          </div>
+
+          <!-- Event 3 -->
+          <div class="timeline-event">
+            <div class="timeline-event-content">
+              <div class="timeline-card">
+                <div class="timeline-badge-group">
+                  <span class="timeline-year">2022</span>
+                  <span class="timeline-type-tag">experience</span>
+                </div>
+                <h3 class="timeline-card-title">Backend Engineer</h3>
+                <div class="timeline-org">Startup Inc.</div>
+                <p class="timeline-desc">Designed and built microservices infrastructure from ground up using Java & Spring Boot.</p>
+              </div>
+            </div>
+            <div class="timeline-dot"></div>
+          </div>
+
+          <!-- Event 4 -->
+          <div class="timeline-event">
+            <div class="timeline-event-content">
+              <div class="timeline-card">
+                <div class="timeline-badge-group">
+                  <span class="timeline-year">2021</span>
+                  <span class="timeline-type-tag">education</span>
+                </div>
+                <h3 class="timeline-card-title">M.S. Computer Science</h3>
+                <div class="timeline-org">University</div>
+                <p class="timeline-desc">Specialized in Distributed Systems and Machine Learning. Graduated with distinction.</p>
+              </div>
+            </div>
+            <div class="timeline-dot"></div>
+          </div>
+
+          <!-- Event 5 -->
+          <div class="timeline-event">
+            <div class="timeline-event-content">
+              <div class="timeline-card">
+                <div class="timeline-badge-group">
+                  <span class="timeline-year">2020</span>
+                  <span class="timeline-type-tag">experience</span>
+                </div>
+                <h3 class="timeline-card-title">Software Engineer Intern</h3>
+                <div class="timeline-org">BigCo</div>
+                <p class="timeline-desc">Contributed to core search infrastructure serving 100M+ daily active users.</p>
+              </div>
+            </div>
+            <div class="timeline-dot"></div>
+          </div>
+
+          <!-- Event 6 -->
+          <div class="timeline-event">
+            <div class="timeline-event-content">
+              <div class="timeline-card">
+                <div class="timeline-badge-group">
+                  <span class="timeline-year">2019</span>
+                  <span class="timeline-type-tag">education</span>
+                </div>
+                <h3 class="timeline-card-title">B.E. Computer Science</h3>
+                <div class="timeline-org">University</div>
+                <p class="timeline-desc">Foundation in algorithms, data structures, and software engineering principles.</p>
+              </div>
+            </div>
+            <div class="timeline-dot"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-section container-6xl reveal-up">
+      <div class="section-label">
+        <span>05</span>
+        <div class="section-label-line"></div>
+        <span>Contact</span>
+      </div>
+
+      <h2 class="section-title">Let's build something</h2>
+      <p class="section-desc">Have a project in mind or want to discuss opportunities? I'd love to hear from you.</p>
+
+      <div class="contact__grid">
+        <!-- Contact details -->
+        <div class="contact-info-list">
+          <div class="contact-info-item">
+            <div class="contact-icon-box">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+            </div>
+            <div>
+              <div class="contact-info-label">Email</div>
+              <div class="contact-info-val">alex@example.com</div>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-icon-box">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            </div>
+            <div>
+              <div class="contact-info-label">Location</div>
+              <div class="contact-info-val">Available Worldwide · Remote</div>
+            </div>
+          </div>
+
+          <!-- Social link icons row -->
+          <div class="contact-social-row">
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="GitHub">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="LinkedIn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+            </a>
+            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Twitter">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Form fields block -->
+        <form class="contact-form">
+          <input type="text" placeholder="Your name" required class="input-glow" autocomplete="name" />
+          <input type="email" placeholder="your@email.com" required class="input-glow" autocomplete="email" />
+          <textarea placeholder="Tell me about your project..." required rows="5" class="input-glow"></textarea>
+          <button type="submit" class="btn btn-submit">
+            <span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              Send Message
+            </span>
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="footer-wrapper">
+    <div class="container-6xl footer-container">
+      <div>
+        <span class="footer-copyright">Alex</span>
+        <span>© 2024 — All rights reserved</span>
+      </div>
+
+      <div class="footer-controls">
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="GitHub">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+        </a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="LinkedIn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+        </a>
+        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Twitter">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg>
+        </a>
+
+        <!-- Scroll Top -->
+        <button class="scroll-top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Scroll to top">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Dynamic Detail Modal for Projects (hidden by default) -->
+  <div class="modal-backdrop">
+    <div class="modal-window">
+      <div class="modal-header">
+        <div class="modal-header-bg"></div>
+        <button class="modal-close-btn" aria-label="Close details">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+        <div class="modal-title-wrapper">
+          <h2 class="modal-title">Project Title</h2>
+        </div>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">Project Description goes here.</p>
+        
+        <div class="tags-group" id="modal-tags" style="margin-top: 0; margin-bottom: 1.5rem;">
+          <!-- Tags go here -->
+        </div>
+
+        <div class="modal-section-title">Key Features</div>
+        <ul class="modal-feature-list" id="modal-features">
+          <!-- Features go here -->
+        </ul>
+
+        <div class="modal-section-title">Architecture</div>
+        <div class="modal-architecture-box" id="modal-architecture">
+          <!-- Architecture details go here -->
+        </div>
+
+        <div class="modal-links-group" id="modal-links">
+          <!-- Links go here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vanilla Scripts -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
